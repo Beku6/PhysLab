@@ -1,0 +1,50 @@
+:root{
+  --bg:#eaf2ff;
+  --glass: rgba(255,255,255,0.6);
+  --muted:#6b7280;
+  --accent:#7aa7ff;
+}
+
+*{box-sizing:border-box}
+body,html{height:100%;margin:0;font-family:Inter, system-ui, Arial;background:linear-gradient(180deg,var(--bg),#f0f3ff);color:#111}
+
+.app-shell{display:flex;min-height:100vh;align-items:stretch}
+.sidebar{width:88px;background:rgba(255,255,255,0.7);backdrop-filter: blur(8px);padding:20px;display:flex;flex-direction:column;align-items:center;border-right:1px solid rgba(0,0,0,0.03)}
+.sidebar .logo{font-weight:700;margin-bottom:20px}
+.sidebar .icon{display:block;padding:12px;margin:8px;border-radius:12px;background:rgba(250,250,255,0.7);text-decoration:none}
+.main-area{flex:1;padding:28px 40px}
+
+/* topbar */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.search-form input{padding:10px 12px;border-radius:30px;border:1px solid rgba(0,0,0,0.06);width:520px}
+.course{padding:10px 14px;background:var(--glass);border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,0.04)}
+
+/* grid */
+.topics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.topic-card{padding:18px;border-radius:14px;background:rgba(255,255,255,0.7);backdrop-filter: blur(6px);box-shadow:0 6px 20px rgba(0,0,0,0.04)}
+.topic-card h3{margin:0 0 6px}
+.topic-card .muted{color:var(--muted);font-size:13px}
+
+/* topic show layout */
+.topic-wrap{display:flex;gap:20px;align-items:flex-start}
+.topic-main{flex:1;padding:20px;background:rgba(255,255,255,0.7);border-radius:16px;backdrop-filter: blur(6px)}
+.topic-side{width:340px;display:flex;flex-direction:column;gap:18px}
+.card{padding:18px;background:rgba(255,255,255,0.7);border-radius:12px}
+.formula-large{font-size:28px;font-style:italic;margin:10px 0;padding:12px;background:rgba(250,250,255,0.6);border-radius:10px}
+.examples-row{display:flex;gap:12px;margin-top:10px}
+.example-card{padding:12px;background:rgba(255,255,255,0.9);border-radius:10px;min-width:140px}
+
+/* dynamic background */
+.dynamic-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:background 0.6s linear}
+.dynamic-bg.electric{background:radial-gradient(circle at 10% 20%, rgba(120,180,255,0.12), transparent 15%), linear-gradient(90deg,#e8f3ff, #f7fbff)}
+.dynamic-bg.magnetism{background:radial-gradient(circle at 80% 80%, rgba(255,180,190,0.08), transparent 20%), linear-gradient(90deg,#fff6f7,#fff)}
+
+/* upload */
+.upload-panel{max-width:720px;padding:20px;background:rgba(255,255,255,0.7);border-radius:12px}
+pre{background:#f4f7ff;padding:10px;border-radius:8px;overflow:auto}
+
+/* responsive smaller screens */
+@media (max-width:1000px){
+  .topics-grid{grid-template-columns:repeat(2,1fr)}
+  .topic-side{display:none}
+}
